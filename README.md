@@ -28,3 +28,12 @@ cd site && python3 -m http.server 8080   # then open http://localhost:8080
 **GitHub Pages:** put the contents of `site/` at the root of a new repository (for example `AMToniOwns/mendes.io`). Add a file named `CNAME` containing `mendes.io` (or `www.mendes.io`). Then turn on Settings → Pages → Deploy from branch → `main` / root. At your registrar, add the GitHub Pages `A` records for the apex domain (or a `CNAME` record pointing `www` to `amtoniowns.github.io`), and tick "Enforce HTTPS".
 
 **Netlify, Vercel or Cloudflare Pages:** set the publish directory to `site/`, leave the build command empty, and add the domain in the dashboard.
+
+## Keeping the demos clear of scam filters
+
+Google Safe Browsing flagged amendes.net as "social engineering" in December 2026. A new domain showing balances in dollars, "Deposit" buttons and "Congratulations… Claim now" screens looks like a fake prize page to its automated checks. To keep the demos safe:
+
+- Show amounts only as demo credits (`cr`), never `$` or another currency.
+- Don't use "deposit", "claim now", "congratulations" or "jackpot" in demo screens.
+- Keep the work-app demo behind its "Start demo" cover, and keep the "Portfolio demo · not a real app" strip.
+- Never add fields for passwords, card numbers or personal details.

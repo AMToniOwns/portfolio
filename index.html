@@ -7,7 +7,7 @@
   <meta name="description" content="Antonio Mendes, software engineer in Newcastle upon Tyne. iOS and cross-platform mobile apps with .NET, Xamarin, MAUI and Swift. Experience, playable demos and contact." />
   <meta name="theme-color" content="#0d0e0c" />
   <meta property="og:title" content="Antonio Mendes, iOS and Cross-Platform Mobile Engineer" />
-  <meta property="og:description" content="Four years building lottery and casino apps used by millions across Canada. Try playable versions in your browser." />
+  <meta property="og:description" content="Antonio Mendes, iOS and cross-platform mobile engineer. Experience, personal projects and interactive code demos." />
   <meta property="og:image" content="assets/shots/duellab-results-dark.webp" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -50,7 +50,7 @@
         <span class="line"><span class="split outline">MENDES</span></span>
       </h1>
       <div class="hero-foot">
-        <p class="hero-lede">Software engineer building <em>iOS</em> and <em>cross-platform mobile</em> apps with <em>.NET</em>, <em>Xamarin</em> and <em>Swift</em>. Four years shipping lottery and casino apps used by millions of people across Canada.</p>
+        <p class="hero-lede">Software engineer building <em>iOS</em> and <em>cross-platform mobile</em> apps with <em>.NET</em>, <em>Xamarin</em> and <em>Swift</em>. Four years building large consumer apps for regulated clients in Canada.</p>
         <a href="#experience" class="scroll-cue mono" aria-label="Scroll to experience">Scroll <span>↓</span></a>
       </div>
     </section>
@@ -65,10 +65,10 @@
 
     <!-- INTRO -->
     <section class="intro wrap reveal">
-      <p class="big-copy">I build the parts of an app people <span class="hl">trust with their money</span>: sign-in, registration, deposits, withdrawals and gameplay. I went from graduate to software engineer in a year, and I own features from first design to App Store release.</p>
+      <p class="big-copy">I build the parts of an app that <span class="hl">have to be right every time</span>: sign-in, registration, payments and the core journeys. I went from graduate to software engineer in a year, and I own features from first design to App Store release.</p>
       <div class="stats">
         <div><b data-count="4" data-suffix="+">0</b><span>years of commercial mobile work</span></div>
-        <div><b data-count="2300" data-suffix="+">0</b><span>commits to production lottery apps</span></div>
+        <div><b data-count="2300" data-suffix="+">0</b><span>commits to production client apps</span></div>
         <div><b data-count="3">0</b><span>codebases: Xamarin, MAUI and Swift</span></div>
         <div><b>1st</b><span>BSc Computer Science, Newcastle University</span></div>
       </div>
@@ -126,7 +126,7 @@
       <div class="wrap section-head reveal">
         <span class="mono idx">02 / Day job</span>
         <h2 class="display">Work <span class="outline">apps</span></h2>
-        <p class="section-sub">The lottery apps I work on for Canadian operators, rebuilt as small playable demos. Switch apps with the tabs, then try each journey from the app's own tab bar. Everything is fake data and runs in your browser.</p>
+        <p class="section-sub">Three client apps I work on, rebuilt from scratch as small interactive demos to show how their journeys work. Press Start demo, switch apps with the tabs, then try each journey from the app's own tab bar. Everything uses made-up data and demo credits, runs only in your browser, and takes no real money.</p>
       </div>
 
       <div class="switcher wrap reveal" id="app-switcher">
@@ -141,12 +141,18 @@
             <div class="device" data-accent="draw">
               <div class="device-notch" aria-hidden="true"></div>
               <div class="app-screen">
+                <div class="demo-strip mono" aria-hidden="true">Portfolio demo · not a real app</div>
+                <div class="demo-gate" id="demo-gate">
+                  <span class="mono">Interactive demo</span>
+                  <p>A simplified rebuild for my portfolio, with made-up data. There are no accounts, no payments and no real tickets.</p>
+                  <button type="button" class="pill" id="demo-start">Start demo</button>
+                </div>
                 <header class="app-top"><b class="app-name" id="app-name"></b><span class="mono app-bal" id="app-bal"></span></header>
                 <div class="app-body" id="app-body" aria-live="polite"></div>
                 <nav class="app-nav" id="app-nav" aria-label="App journeys"></nav>
               </div>
             </div>
-            <p class="mono small device-note">Demo with fake data. No real accounts, payments or tickets.</p>
+            <p class="mono small device-note">Portfolio demo with made-up data and demo credits. No real accounts, payments or tickets.</p>
           </div>
 
           <div class="app-info" data-info="draw">
@@ -196,7 +202,7 @@
       <div class="wrap section-head reveal">
         <span class="mono idx">03 / Instant games</span>
         <h2 class="display">Game <span class="outline">player</span></h2>
-        <p class="section-sub">I build instant-win games for a European national lottery. These are simplified versions of four of them, made from scratch with new names and art, so you can see how a round runs and how a win is decided.</p>
+        <p class="section-sub">I build instant games for a European client. These are simplified versions of four of them, made from scratch with new names and art, so you can see how a round runs and how a result is decided. Free demo credits only: nothing to buy, nothing to win.</p>
       </div>
 
       <div class="player wrap reveal" id="game-player">
@@ -204,7 +210,7 @@
 
         <div class="console" id="gp-console">
           <div class="console-bar">
-            <span class="mono demo-badge">Demo · play money · no real money</span>
+            <span class="mono demo-badge">Portfolio demo · free credits · nothing to win</span>
             <span class="mono console-bal">Credits <b id="gp-bal">100</b></span>
           </div>
           <div class="console-screen" id="gp-screen">
@@ -222,7 +228,7 @@
             </div>
             <div class="console-btns">
               <button type="button" class="cbtn b" id="gp-reveal" disabled><span>B</span>Reveal all</button>
-              <button type="button" class="cbtn a" id="gp-buy"><span>A</span>Buy</button>
+              <button type="button" class="cbtn a" id="gp-buy"><span>A</span>Play</button>
             </div>
           </div>
         </div>

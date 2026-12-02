@@ -17,7 +17,7 @@
   const sum = {
     id: 'sum', name: 'Sum Strike', theme: 'theme-sum', price: 2, color: '#d4ff3a',
     blurb: 'Scratch numbers. Make 13 on a line.',
-    rules: ['Buy a card. Every row and column shows its prize.', 'Scratch the nine numbers: tap them or drag across.', 'A row or column whose three numbers add up to 13 wins its prize.', 'Scratch the star box too: a star adds a 10-credit bonus. All wins add up.'],
+    rules: ['Start a card. Every row and column shows its prize.', 'Scratch the nine numbers: tap them or drag across.', 'A row or column whose three numbers add up to 13 wins its prize.', 'Scratch the star box too: a star adds a 10-credit bonus. All wins add up.'],
     prizes: [['Line prizes', '1 to 250'], ['Star bonus', '10'], ['Lines', '3 rows + 3 columns']],
     deal() {
       const nums = Array.from({ length: 9 }, () => 1 + rnd(9));
@@ -55,7 +55,7 @@
   const FLIP_SYMBOL_WEIGHTS = [[0, 1], [1, 1], [2, 2.5], [3, 2.5], [4, 2.5], [5, 2.5]];
   const makeFlip = (id, name, theme, color, symbols, blurb) => ({
     id, name, theme, price: 2, color, blurb,
-    rules: ['Buy a board. Each of the eight lines shows its prize.', 'Turn the nine tiles: tap them or drag across.', 'Three matching symbols on a row, column or diagonal win that line\'s prize.', `Every ${symbols[0]} and ${symbols[1]} also fills its legend. Fill all three slots to win the legend prize. All wins add up.`],
+    rules: ['Start a board. Each of the eight lines shows its prize.', 'Turn the nine tiles: tap them or drag across.', 'Three matching symbols on a row, column or diagonal win that line\'s prize.', `Every ${symbols[0]} and ${symbols[1]} also fills its legend. Fill all three slots to win the legend prize. All wins add up.`],
     prizes: [['Line prizes', '1 to 100'], [`Legend ${symbols[0]}`, '3 to 5'], [`Legend ${symbols[1]}`, '8 to 12']],
     deal() {
       const cells = Array.from({ length: 9 }, () => weighted(FLIP_SYMBOL_WEIGHTS));
@@ -104,7 +104,7 @@
   const collect = {
     id: 'collect', name: 'Terrace Collect', theme: 'theme-collect', price: 3, color: '#7bd88f',
     blurb: 'Pick balls. Collect a full set.',
-    rules: ['Buy a round: 31 balls come onto the pitch, 16 at a time.', 'Pick a ball to open it. A new ball drops in until all 31 have played.', 'Symbol 1 needs one, symbol 2 needs two, up to symbol 10, which needs ten.', 'Complete a set to win its prize. A round wins at most once.'],
+    rules: ['Start a round: 31 balls come onto the pitch, 16 at a time.', 'Pick a ball to open it. A new ball drops in until all 31 have played.', 'Symbol 1 needs one, symbol 2 needs two, up to symbol 10, which needs ten.', 'Complete a set to win its prize. A round wins at most once.'],
     prizes: COL_SYMBOLS.map((s, i) => [`${s} × ${i + 1}`, String(COL_PRIZES[i])]),
     deal() {
       // Decide the outcome first, then build a reveal order that matches it.
@@ -162,7 +162,7 @@
     cartsEl.querySelectorAll('.cart').forEach((c, i) => { c.setAttribute('aria-checked', String(i === idx)); c.disabled = playing; });
     box.querySelectorAll('.dp').forEach(d => { d.disabled = playing; });
     buyBtn.disabled = playing;
-    buyBtn.lastChild.textContent = bal < g.price && !playing ? 'Top up' : `Buy · ${g.price}`;
+    buyBtn.lastChild.textContent = bal < g.price && !playing ? 'Reset credits' : `Play · ${g.price} cr`;
     revealBtn.disabled = !playing || !!autoTimer;
   };
   const showGame = () => {
@@ -171,7 +171,7 @@
     $('gp-title').textContent = g.name;
     $('gp-price').textContent = `${cr(g.price)} a play`;
     resultEl.hidden = true; ctrl = null; phase = 'ready';
-    stage.innerHTML = `<p class="mono" style="text-align:center;color:#c9c7bd;max-width:280px">${g.blurb}<br/><br/>Press <b style="color:var(--g)">A</b> to buy a round.</p>`;
+    stage.innerHTML = `<p class="mono" style="text-align:center;color:#c9c7bd;max-width:280px">${g.blurb}<br/><br/>Press <b style="color:var(--g)">A</b> to play a demo round.</p>`;
     status('Ready.');
     $('gp-rules').innerHTML = `<span class="mono tag">How a round works</span><h4>${g.name}</h4><ol>${g.rules.map(t => `<li>${t}</li>`).join('')}</ol><ul class="prizes">${g.prizes.map(([k, v]) => `<li><span>${k}</span><b>${v}</b></li>`).join('')}</ul>`;
     sync();
@@ -179,21 +179,21 @@
   const finish = (win, why) => {
     clearInterval(autoTimer); autoTimer = 0;
     bal += win; setBal(); phase = 'done'; sync();
-    status(win ? `Won ${cr(win)}.` : 'No win.');
+    status(win ? `+${cr(win)} (demo).` : 'No result this time.');
     setTimeout(() => {
       if (phase !== 'done') return;
-      resultEl.innerHTML = `<span class="mono">${win ? 'You win' : 'Not this time'}</span><b>${win ? `+${win}` : 'No win'}</b><p>${why}</p><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button type="button" class="pill" data-again>Play again · ${GAMES[idx].price}</button><button type="button" class="pill ghost" data-close style="color:#f2f0e6">Look at the board</button></div>`;
+      resultEl.innerHTML = `<span class="mono">${win ? 'Demo result' : 'Not this time'}</span><b>${win ? `+${win} cr` : '0 cr'}</b><p>${why}</p><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button type="button" class="pill" data-again>Play again · ${GAMES[idx].price} cr</button><button type="button" class="pill ghost" data-close style="color:#f2f0e6">Look at the board</button></div>`;
       resultEl.hidden = false;
     }, 700);
   };
   const buy = () => {
     const g = GAMES[idx];
     if (phase === 'play') return;
-    if (bal < g.price) { bal = 100; setBal(); status('Topped up to 100 free play credits.'); sync(); return; }
+    if (bal < g.price) { bal = 100; setBal(); status('Credits reset to 100. They are free and have no value.'); sync(); return; }
     bal -= g.price; setBal();
     resultEl.hidden = true; phase = 'play';
     ctrl = g.mount(g.deal(), { status, done: finish });
-    status('Round bought. Reveal everything to see the result.');
+    status('Round started. Reveal everything to see the result.');
     sync();
   };
   const revealAll = () => {
